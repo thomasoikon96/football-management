@@ -10,3 +10,5 @@ CREATE TABLE team (
     dt_year_founded DATETIME,
     CONSTRAINT fk_team_country FOREIGN KEY (n_country_id) REFERENCES country(n_id)
 );
+
+-- ΜΙΑ ΧΑΡΑ...ΦΤΙΑΞΕ ΕΝΑ REPEATABLE MIGRATION ΕΔΩ ΝΑ ΕΧΕΙΣ ΔΟΚΙΜΑΣΤΙΚΑ ΔΕΔΟΜΕΝΑ
