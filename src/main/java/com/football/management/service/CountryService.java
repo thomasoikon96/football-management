@@ -41,4 +41,7 @@ public class CountryService {
 
         return responseDTO;
     }
+
+    // Do you know all 200+ countries of the world? i dont xD... make a new end point to make an external api call to retrieve these
+    // countries check api of https://www.geonames.org/... check RestClient
 }
