@@ -15,13 +15,13 @@ public class CountryService {
     @Autowired
     private CountryRepository countryRepository;
 
-    public List<CountryDTO> getAllCountries(){
+    public List<CountryDTO> getAllCountries(){ //spaces between symbols
         List <Country> countries = countryRepository.findAll();
         List <CountryDTO> countryDTOs = new ArrayList<>();
 
-        for(Country country: countries) {
+        for(Country country: countries) { //spaces between symbols
             CountryDTO dto = new CountryDTO();
-            dto.setId(country.getId());
+            dto.setId(country.getId()); // copy properties?
             dto.setName(country.getName());
             countryDTOs.add(dto);
         }
@@ -36,7 +36,7 @@ public class CountryService {
         countryRepository.save(country);
 
         CountryDTO responseDTO = new CountryDTO();
-        responseDTO.setId(country.getId());
+        responseDTO.setId(country.getId()); // copy properties?
         responseDTO.setName(country.getName());
 
         return responseDTO;
