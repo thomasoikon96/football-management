@@ -23,6 +23,8 @@ public class TeamService {
     private CountryRepository countryRepository;
 
     //GET
+    // Teams wont change very often... we need a caching mechanism...this will save many db calls...check redis or memcache to cache teams 
+    // check Cacheable annotation... redis is better
     public List <TeamDTO> getAllTeams() {
 
         List <Team> teams = teamRepository.findAll();
@@ -49,7 +51,7 @@ public class TeamService {
         Team createdTeam = new Team();
         BeanUtils.copyProperties(teamDTO, createdTeam, "id", "country");
 
-        if(teamDTO.getCountry() != null && teamDTO.getCountry().getId() != null) {
+        if(teamDTO.getCountry() != null && teamDTO.getCountry().getId() != null) { //spaces
             Country country = countryRepository.findById(teamDTO.getCountry().getId())
                     .orElseThrow(() -> new RuntimeException("Country not found with id: " + teamDTO.getCountry().getId()));
             createdTeam.setCountry(country);
@@ -70,7 +72,7 @@ public class TeamService {
     }
 
     //PUT
-    public TeamDTO updateTeam(Integer id, TeamDTO teamDTO) {
+    public TeamDTO updateTeam(Integer id, TeamDTO teamDTO) { // Do you need the id here? why? check your DTO
         Team updatedTeam = teamRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Team not found with id: " + id));
 
@@ -80,14 +82,14 @@ public class TeamService {
             Country country = countryRepository.findById(teamDTO.getCountry().getId())
                     .orElseThrow(() -> new RuntimeException("Country not found with id: " + teamDTO.getCountry().getId()));
             updatedTeam.setCountry(country);
-        }
+        } // We need to discuss the logic here
 
         teamRepository.save(updatedTeam);
 
         TeamDTO dto = new TeamDTO();
         BeanUtils.copyProperties(updatedTeam, dto, "country");
 
-        if(updatedTeam.getCountry() != null) {
+        if(updatedTeam.getCountry() != null) { // spaces
             CountryDTO countryDTO = new CountryDTO();
             BeanUtils.copyProperties(updatedTeam.getCountry(), countryDTO);
             dto.setCountry(countryDTO);
